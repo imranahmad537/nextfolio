@@ -7,25 +7,35 @@ const projects = [
     { id: 2, category: 'CORPORATE WEB', title: 'Strings Technologies Platform', description: 'High performance corporate visibility.', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80', link: '#' },
     { id: 4, category: 'ODOO ERP', title: 'Medical Equipment ERP Solution', description: 'Streamlined healthcare operations.', image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80', link: '#' },
     { id: 6, category: 'AI / ML', title: 'AI Resume Analyzer', description: 'Automated candidate evaluation.', image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80', link: '#' },
-    { id: 3, category: 'EDTECH', title: 'Centralized Education Dashboard', description: 'Unified data management system.', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80', link: '#' },
-    { id: 5, category: 'GOV TECH', title: 'Trade Testing Board Portal', description: 'Secure government registration.', image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80', link: '#' },
-    { id: 7, category: 'UI/UX DESIGN', title: 'Product Showcase Website', description: 'Cinematic and futuristic aesthetics.', image: 'https://images.unsplash.com/photo-1491933382434-500287f9b54b?auto=format&fit=crop&q=80', link: '#' }
 ];
 
 export default function ProjectClient() {
     return (
-        <section className="bg-white text-black py-24 px-6 md:px-16 relative">
-
+        <section className="bg-white text-black py-16 md:py-24 px-6 md:px-16 relative">
             <div className="max-w-[1500px] mx-auto">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
 
-                    {/* LEFT COLUMN: 3 Items */}
-                    <div className="flex flex-col gap-16">
+                {/* 1. MOBILE-ONLY HEADER: Placed above all cards on small screens */}
+                <div className="block md:hidden mb-12">
+                    <div className="flex items-center gap-2 mb-2">
+                        <span className="w-1 h-1 rounded-full bg-black" />
+                        <span className="text-sm font-medium tracking-widest">Our Work</span>
+                    </div>
+                    <h2 className="text-4xl sm:text-5xl font-medium tracking-tight leading-[0.95]">
+                        Take a look at<br /> our projects
+                    </h2>
+                </div>
+
+                {/* 2. GRID CONTAINING CARDS */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
+
+                    {/* LEFT COLUMN */}
+                    <div className="flex flex-col gap-12 md:gap-16">
                         {projects.slice(0, 2).map((project) => (
                             <ProjectCard key={project.id} project={project} />
                         ))}
-                        {/* New Section Added Here */}
-                        <div className="mt-8 flex flex-col items-center gap-6">
+
+                        {/* DESKTOP-ONLY CTA: Rendered inside the left column for md screens and above */}
+                        <div className="hidden md:flex mt-8 flex-col items-start gap-6">
                             <h3 className="text-5xl font-medium tracking-tight">Like what <br /> you see?</h3>
                             <a
                                 href="/contact"
@@ -36,14 +46,13 @@ export default function ProjectClient() {
                         </div>
                     </div>
 
-
-                    {/* RIGHT COLUMN: Heading + 4 Items */}
-                    <div className="flex flex-col gap-16 pt-1">
-                        {/* Heading Placement */}
-                        <div className="pl-30">
+                    {/* RIGHT COLUMN */}
+                    <div className="flex flex-col gap-12 md:gap-16 pt-1">
+                        {/* DESKTOP-ONLY HEADER: Preserves original right-side desktop heading layout */}
+                        <div className="hidden md:block pl-8 lg:pl-16">
                             <div className="flex items-center gap-2 mb-2">
                                 <span className="w-1 h-1 rounded-full bg-black" />
-                                <span className="text-sm font-medium  tracking-widest">Our Work</span>
+                                <span className="text-sm font-medium tracking-widest">Our Work</span>
                             </div>
                             <h2 className="text-6xl md:text-7xl font-medium tracking-tight leading-[0.9]">
                                 Take a look at<br /> our projects
@@ -55,6 +64,18 @@ export default function ProjectClient() {
                         ))}
                     </div>
                 </div>
+
+                {/* 3. MOBILE-ONLY CTA: Rendered directly after all 4 cards on small screens */}
+                <div className="flex md:hidden mt-16 flex-col items-center text-center gap-6">
+                    <h3 className="text-4xl font-medium tracking-tight">Like what <br /> you see?</h3>
+                    <a
+                        href="/contact"
+                        className="inline-flex items-center gap-2 bg-[#D4FF59] text-black font-medium px-8 py-3 rounded-full text-sm hover:opacity-90 transition-opacity w-max"
+                    >
+                        Contact us ↗
+                    </a>
+                </div>
+
             </div>
         </section>
     );
@@ -62,13 +83,17 @@ export default function ProjectClient() {
 
 function ProjectCard({ project }) {
     return (
-        <div className="group cursor-none">
+        <div className="group cursor-pointer">
             <a href={project.link} className="block">
                 <div className="aspect-[4/3] rounded-[2rem] overflow-hidden mb-6 bg-gray-100">
-                    <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
                 </div>
                 <p className="text-sm text-gray-500 mb-2 font-medium">{project.category}</p>
-                <h3 className="text-3xl font-medium tracking-tighter mb-3">{project.title}</h3>
+                <h3 className="text-2xl sm:text-3xl font-medium tracking-tighter mb-3">{project.title}</h3>
                 <p className="text-gray-600 text-sm max-w-sm">{project.description}</p>
             </a>
         </div>

@@ -1720,7 +1720,7 @@ export default function Certifications() {
       <div className="relative w-full overflow-hidden py-10">
         <div className="animate-marquee gap-8 flex items-stretch" style={{ animationDirection: 'reverse', animationDuration: '45s' }}>
           {[...certs, ...certs].map((cert, idx) => (
-            <div key={idx} className={`w-[260px] h-[340px] md:w-[300px] md:h-[400px] rounded-3xl ${cert.color} ${cert.text} p-2 flex flex-col flex-shrink-0 shadow-lg hover:!-translate-y-4 transition-transform duration-500 cursor-pointer`}>
+            <div key={idx} className={`w-[200px] h-[280px] md:w-[300px] md:h-[400px] rounded-3xl ${cert.color} ${cert.text} p-2 flex flex-col flex-shrink-0 shadow-lg hover:!-translate-y-4 transition-transform duration-500 cursor-pointer`}>
               <div className="border-2 border-current rounded-2xl w-full h-full p-6 flex flex-col justify-between opacity-80">
                 <div className="flex justify-between items-start">
                   <div className="text-4xl font-bold font-serif opacity-50 uppercase tracking-tighter">Cert.</div>
@@ -1730,10 +1730,10 @@ export default function Certifications() {
                   <div className="text-[10px] uppercase tracking-widest font-bold opacity-60 mb-2">
                     {cert.category}
                   </div>
-                  <h3 className="text-2xl font-bold mb-2 tracking-tight leading-tight">
+                  <h3 className="text-lg sm:text-[20px] font-bold mb-2 tracking-tight leading-tight">
                     {cert.title}
                   </h3>
-                  <div className="text-sm font-medium mt-4 border-t border-current pt-2">
+                  <div className="text-sm sm:text-[6px] font-medium mt-4 border-t border-current sm:pt-0 pt-2">
                     {cert.issuer}
                   </div>
                 </div>
