@@ -10,8 +10,8 @@ import Stats from "../components/about/Stats"
 
 // SEO metadata — replaces <title> tag
 export const metadata = {
-  title: 'Home',
-  description: 'Welcome to my portfolio - developer, designer & creator.',
+  title: 'Imran Ahmad | Full Stack Developer & Odoo ERP Expert',
+  description: 'Welcome to xdeveloper.space. I am Imran Ahmad, a senior UI/UX designer, Full-Stack Developer, Odoo ERP Developer, and CS Lecturer creating modern, premium web experiences.',
 };
 
 export default function Home() {
