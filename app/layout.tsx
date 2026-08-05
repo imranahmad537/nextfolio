@@ -35,7 +35,10 @@ export const metadata: Metadata = {
     "xdeveloper", 
     "xdeveloper.space", 
     "senior UI/UX designer", 
-    "nextjs portfolio"
+    "nextjs portfolio",
+    "imran ahmad xdeveloper",
+    "imran ahmad odoo",
+    "imran ahmad cs lecturer"
   ],
   openGraph: {
     title: "Imran Ahmad | Full Stack Developer & Odoo ERP Expert",
