@@ -1,23 +1,20 @@
-// app/layout.jsx — no install needed!
-import { Jost, Lato } from 'next/font/google'
-
-const jost = Jost({ subsets: ['latin'] })
-const lato = Lato({ weight: ['400', '700'], subsets: ['latin'] })
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Figtree, Jost } from "next/font/google";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CustomCursor from "../components/CustomCursor";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const figtree = Figtree({
   subsets: ["latin"],
+  variable: "--font-figtree",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jost = Jost({
   subsets: ["latin"],
+  variable: "--font-jost",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -33,10 +30,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${figtree.variable} ${jost.variable} h-full antialiased`}
     >
       <head>
-        <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"></link>
       </head>
       <body className="min-h-full flex flex-col">
         <CustomCursor />

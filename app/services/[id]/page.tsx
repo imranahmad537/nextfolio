@@ -33,7 +33,7 @@ export default async function ServicePage({ params }: { params: { id: string } }
   const { id } = await params;
 
   // Look up the service, or default to 'websites' if not found
-  const data = servicesData[id];
+  const data = servicesData[id as keyof typeof servicesData];
 
   // If the ID isn't in your JSON, trigger the 404 page
   if (!data) {
