@@ -1,13 +1,28 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isHero, setIsHero] = useState(true);
+  const lastScrollY = useRef(0);
   const router = useRouter();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const heroThreshold = window.innerHeight * 0.8;
+      setIsHero(currentScrollY < heroThreshold);
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll(); // set initial state
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handleLetsTalk = () => {
     setIsOpen(false);
@@ -16,43 +31,108 @@ const Navbar = () => {
 
   return (
     <>
-      {/* FLOATING LET'S TALK PILL */}
-      <div
+      {/* ── STATE 1: HERO FULL-WIDTH BAR ── */}
+      <motion.nav
         id="navbar-element"
-        className="fixed top-4 right-4 md:top-5 md:right-8 z-[100] flex items-center pointer-events-none"
+        animate={{
+          y: isHero ? 0 : -120,
+          opacity: isHero ? 1 : 0,
+        }}
+        transition={{ duration: 0.35, ease: "easeInOut" }}
+        style={{ pointerEvents: isHero ? "auto" : "none" }}
+        className="fixed m-2 top-0 left-0 w-[calc(100%-16px)] z-[100] px-6 py-4 md:py-5 md:px-12 rounded-full md:rounded-xl bg-black text-white"
       >
-        <div className="pointer-events-auto flex items-center gap-2.5 bg-black/95 backdrop-blur-md text-white rounded-full shadow-lg border border-white/15 px-3 py-2 shrink-0">
-          <Link
-            href="/contact-us"
-            onClick={() => setIsOpen(false)}
-            className="flex items-center gap-2.5 pl-1 pr-4 py-1 rounded-full bg-white text-black hover:bg-[#D4FF59] transition-colors"
-          >
-            <div className="w-7 h-7 rounded-full bg-[#D4FF59] overflow-hidden flex items-center justify-center">
-              <img
-                src="/myprofile.jpeg"
-                alt="Profile"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <span className="text-sm font-medium tracking-wide">
-              Let&apos;s talk
-            </span>
+        <div className="flex items-center justify-between max-w-[1600px] mx-auto">
+          {/* Logo */}
+          <Link href="/" className="font-bold text-xl md:text-2xl shrink-0">
+            <span className="text-[#D4FF59]">x</span>Developer
           </Link>
 
-          <button
-            onClick={() => setIsOpen(true)}
-            aria-label="Open Menu"
-            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors group"
-          >
-            <div className="flex flex-col gap-[5px] items-end">
-              <div className="w-5 h-[1.5px] bg-white rounded-full transition-all duration-300 group-hover:w-3.5" />
-              <div className="w-3.5 h-[1.5px] bg-white rounded-full transition-all duration-300 group-hover:w-5" />
-            </div>
-          </button>
-        </div>
-      </div>
+          {/* Centre tagline — desktop only */}
+          <div className="hidden md:flex items-center gap-2 text-[15px] font-medium">
+            <span>Website Development</span>
+            <span className="text-[#D4FF59]">&</span>
+            <span>Odoo ERP Solutions</span>
+          </div>
 
-      {/* FULL SCREEN MENU OVERLAY */}
+          {/* Right actions */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/contact-us"
+              className="flex items-center gap-2 pl-1 pr-4 py-1 rounded-full bg-white text-black hover:bg-[#D4FF59] transition-colors"
+            >
+              <div className="w-7 h-7 rounded-full bg-[#D4FF59] overflow-hidden flex items-center justify-center shrink-0">
+                <img
+                  src="/myprofile.jpeg"
+                  alt="Profile"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-sm font-medium tracking-wide whitespace-nowrap">
+                Let&apos;s talk
+              </span>
+            </Link>
+
+            <button
+              onClick={() => setIsOpen(true)}
+              aria-label="Open Menu"
+              className="flex items-center gap-1.5 text-sm font-medium hover:opacity-70 transition-opacity"
+            >
+              {/* hamburger lines */}
+              <div className="flex flex-col gap-[5px] items-end">
+                <div className="w-5 h-[1.5px] bg-white rounded-full" />
+                <div className="w-3.5 h-[1.5px] bg-white rounded-full" />
+              </div>
+              <span className="hidden sm:inline">Menu</span>
+            </button>
+          </div>
+        </div>
+      </motion.nav>
+
+      {/* ── STATE 2: FLOATING PILL (after hero) ── */}
+      <AnimatePresence>
+        {!isHero && (
+          <motion.div
+            key="floating-pill"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="fixed top-4 right-4 md:top-5 md:right-8 z-[100] flex items-center pointer-events-none"
+          >
+            <div className="pointer-events-auto flex items-center gap-2.5 bg-black/95 backdrop-blur-md text-white rounded-full shadow-lg border border-white/15 px-3 py-2 shrink-0">
+              <Link
+                href="/contact-us"
+                className="flex items-center gap-2.5 pl-1 pr-4 py-1 rounded-full bg-white text-black hover:bg-[#D4FF59] transition-colors"
+              >
+                <div className="w-7 h-7 rounded-full bg-[#D4FF59] overflow-hidden flex items-center justify-center">
+                  <img
+                    src="/myprofile.jpeg"
+                    alt="Profile"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className="text-sm font-medium tracking-wide">
+                  Let&apos;s talk
+                </span>
+              </Link>
+
+              <button
+                onClick={() => setIsOpen(true)}
+                aria-label="Open Menu"
+                className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors group"
+              >
+                <div className="flex flex-col gap-[5px] items-end">
+                  <div className="w-5 h-[1.5px] bg-white rounded-full transition-all duration-300 group-hover:w-3.5" />
+                  <div className="w-3.5 h-[1.5px] bg-white rounded-full transition-all duration-300 group-hover:w-5" />
+                </div>
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ── FULLSCREEN MENU OVERLAY ── */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
