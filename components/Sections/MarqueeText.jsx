@@ -28,16 +28,16 @@ export default function MarqueeText() {
     <section className="w-full bg-white text-black py-10 overflow-hidden">
 
       {/* LEFT → RIGHT */}
-      <div className="relative w-full overflow-hidden py-3">
+      <div className="relative w-full overflow-hidden py-2 sm:py-3">
         <div className="animate-ltr flex whitespace-nowrap">
-          <a href="/contact" className="flex items-center">
+          <a href="/contact-us" className="flex items-center">
             {Array.from({ length: repeatCount }).map((_, i) => (
               <span
                 key={`ltr-${i}`}
-                className="flex items-center font-medium lg:text-[10rem] text-7xl tracking-tighter"
+                className="flex items-center font-medium text-5xl sm:text-7xl md:text-8xl lg:text-[9rem] xl:text-[10rem] tracking-tighter"
               >
                 {text}
-                <ArrowUpRight className="mx-10 lg:mx-16 w-10 h-10 lg:w-20 lg:h-20" />
+                <ArrowUpRight className="mx-6 sm:mx-10 lg:mx-16 w-8 h-8 sm:w-12 sm:h-12 lg:w-20 lg:h-20" />
               </span>
             ))}
           </a>
@@ -45,16 +45,16 @@ export default function MarqueeText() {
       </div>
 
       {/* RIGHT → LEFT */}
-      <div className="relative w-full overflow-hidden py-3">
+      <div className="relative w-full overflow-hidden py-2 sm:py-3">
         <div className="animate-rtl flex whitespace-nowrap font-medium ">
-          <a href="/contact" className="flex items-center">
+          <a href="/contact-us" className="flex items-center">
             {Array.from({ length: repeatCount }).map((_, i) => (
               <span
                 key={`rtl-${i}`}
-                className="flex items-center lg:text-[10rem] text-7xl tracking-tighter"
+                className="flex items-center text-5xl sm:text-7xl md:text-8xl lg:text-[9rem] xl:text-[10rem] tracking-tighter"
               >
                 {text}
-                <ArrowUpRight className="mx-10 lg:mx-16 w-10 h-10 lg:w-20 lg:h-20" />
+                <ArrowUpRight className="mx-6 sm:mx-10 lg:mx-16 w-8 h-8 sm:w-12 sm:h-12 lg:w-20 lg:h-20" />
               </span>
             ))}
           </a>

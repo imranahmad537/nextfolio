@@ -30,7 +30,7 @@ export default function Vision() {
                     </h2>
 
                     <p className="text-lg md:text-[20px] text-black leading-relaxed font-light">
-                        I produce good work for good people, with the focus on ensuring the client's success throughout the full process. Building trust through technical excellence often leads to long-term partnerships and shared growth.
+                        I produce good work for good people, with the focus on ensuring the client&apos;s success throughout the full process. Building trust through technical excellence often leads to long-term partnerships and shared growth.
                     </p>
 
                     <div className="w-full bg-[#D4FF59] p-8 md:p-12 rounded-[2.5rem] flex flex-col gap-10 relative mt-4 shadow-sm">
@@ -56,7 +56,7 @@ export default function Vision() {
                     </div>
 
                     <div className="mt-4 flex w-full justify-end">
-                        <Link href="/contact" className="inline-flex items-center gap-3 bg-black text-white px-8 py-3.5 rounded-full font-medium text-[11px] uppercase tracking-[0.2em] hover:bg-[#D4FF59] hover:text-black transition-all duration-500 group shadow-lg">
+                        <Link href="/contact-us" className="inline-flex items-center gap-3 bg-black text-white px-8 py-3.5 rounded-full font-medium text-[11px] uppercase tracking-[0.2em] hover:bg-[#D4FF59] hover:text-black transition-all duration-500 group shadow-lg">
                             Learn about my work
                             <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                         </Link>

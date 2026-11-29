@@ -13,11 +13,11 @@ const Footer = () => {
     {
       title: "Explore",
       links: [
-        { name: "Home" },
-        { name: "Work", tag: "NEW" },
-        { name: "Services" },
-        { name: "Contact" },
-        { name: "About" },
+        { name: "Home", href: "/" },
+        { name: "Work", href: "/work", tag: "NEW" },
+        { name: "Services", href: "/services" },
+        { name: "Contact", href: "/contact-us" },
+        { name: "About", href: "/about" },
       ]
     },
   ];
@@ -37,7 +37,7 @@ const Footer = () => {
             </h2>
 
             <motion.a
-              href="/contact"
+              href="/contact-us"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="flex items-center justify-between group bg-[#D4FF59] text-black font-medium py-3 px-8 rounded-full text-xl transition-all shadow-[0_0_20px_rgba(184,241,70,0.3)]"
@@ -70,7 +70,7 @@ const Footer = () => {
                   {section.links.map((link, index) => (
                     <li key={index}>
                       <a
-                        href={`/${link.name.toLowerCase()}`}
+                        href={link.href || `/${link.name.toLowerCase()}`}
                         className="text-lg text-white/70 hover:text-[#B8F146] transition-colors flex items-center group"
                       >
                         {typeof link === 'string' ? link : link.name}

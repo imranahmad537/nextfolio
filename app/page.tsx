@@ -26,7 +26,7 @@ export default function Home() {
 
       <MarqueeText />
       {/* <CareerJourney /> */}
-      <Awards />
+      {/* <Awards /> */}
       {/* 
      
       <ContactUs /> */}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Jost } from "next/font/google";
+import { Toaster } from "react-hot-toast";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CustomCursor from "../components/CustomCursor";
@@ -82,6 +83,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <CustomCursor />
+        <Toaster position="bottom-right" />
         <Navbar />
         {children}
         <Footer />

@@ -108,14 +108,14 @@ export default function ProjectCarousel() {
     const activeProject = projects[activeIndex];
 
     return (
-        <div className="w-full max-w-7xl mx-auto p-4 md:p-8 font-sans">
+        <div className="w-full max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 pt-24 sm:pt-28 md:pt-32 pb-12 font-sans">
 
             {/* Section Heading */}
-            <div className="mb-8">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+            <div className="mb-6 sm:mb-8 md:mb-10">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 tracking-tight">
                     Featured Projects
                 </h2>
-                <p className="mt-2 text-gray-600 text-base md:text-lg">
+                <p className="mt-2 text-gray-600 text-sm sm:text-base md:text-lg max-w-2xl">
                     Explore my recent work across full-stack development, AI, and ERP solutions.
                 </p>
             </div>
@@ -141,7 +141,7 @@ export default function ProjectCarousel() {
 
             {/* Main Hero Card */}
             <div
-                className="relative w-full h-[550px] md:h-[500px] rounded-3xl overflow-hidden bg-neutral-900 shadow-2xl transition-all duration-500"
+                className="relative w-full min-h-[480px] sm:min-h-[520px] md:h-[520px] lg:h-[560px] rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-900 shadow-2xl transition-all duration-500 flex"
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
             >
@@ -155,29 +155,29 @@ export default function ProjectCarousel() {
                 </div>
 
                 {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#1c1c1c] via-[#1c1c1c]/90 to-transparent w-full md:w-3/4 lg:w-2/3" />
+                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#1c1c1c] via-[#1c1c1c]/90 to-[#1c1c1c]/30 md:to-transparent w-full md:w-3/4 lg:w-2/3" />
 
                 {/* Content Wrapper */}
-                <div className="relative z-10 flex flex-col justify-end md:justify-center h-full p-6 md:p-14 max-w-2xl text-white">
-                    <span className="text-xs font-bold tracking-[0.2em] text-gray-300 uppercase mb-3 md:mb-4">
+                <div className="relative z-10 flex flex-col justify-end md:justify-center w-full p-5 sm:p-8 md:p-12 lg:p-14 max-w-2xl text-white">
+                    <span className="text-[11px] sm:text-xs font-bold tracking-[0.2em] text-gray-300 uppercase mb-2 sm:mb-3 md:mb-4">
                         {activeProject.category}
                     </span>
 
-                    <h2 className="text-3xl text-[#D4FF59] md:text-5xl font-bold mb-4 md:mb-6 leading-tight transition-all duration-300">
+                    <h2 className="text-2xl sm:text-3xl text-[#D4FF59] md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 md:mb-6 leading-tight transition-all duration-300">
                         {activeProject.title}
                     </h2>
 
-                    <p className="text-gray-200 text-sm md:text-lg mb-6 md:mb-8 leading-relaxed">
+                    <p className="text-gray-200 text-sm sm:text-base md:text-lg mb-5 sm:mb-6 md:mb-8 leading-relaxed">
                         {activeProject.description}
                     </p>
 
-                    <div className="h-px w-full bg-white/20 mb-6" />
+                    <div className="h-px w-full bg-white/20 mb-4 sm:mb-6" />
 
                     {/* Bullet Points */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 md:gap-6 mb-6 md:mb-8">
                         {activeProject.bullets.map((bullet, idx) => (
-                            <div key={idx} className="text-sm text-gray-200 leading-relaxed flex items-start gap-2">
-                                <span className="text-[#ccff00] mt-1">•</span>
+                            <div key={idx} className="text-xs sm:text-sm text-gray-200 leading-relaxed flex items-start gap-2">
+                                <span className="text-[#ccff00] mt-0.5 sm:mt-1">•</span>
                                 <span>{bullet}</span>
                             </div>
                         ))}
@@ -211,7 +211,7 @@ export default function ProjectCarousel() {
                                 setIsPaused(true);
                                 setTimeout(() => setIsPaused(false), AUTOPLAY_DURATION);
                             }}
-                            className="relative flex flex-col items-start text-left p-3 pt-4 group min-w-[160px] flex-1 snap-start"
+                            className="relative flex flex-col items-start text-left p-2.5 sm:p-3 pt-4 group min-w-[140px] sm:min-w-[160px] flex-1 snap-start"
                         >
                             {/* Top border background line (inactive state) */}
                             <div className="absolute top-0 left-0 w-full h-[3px] bg-transparent transition-colors group-hover:bg-gray-200" />

@@ -1701,39 +1701,39 @@ export default function Certifications() {
   ];
 
   return (
-    <section className="mb-32 overflow-hidden pt-20 border-t border-gray-100 text-black">
-      <div className="px-6 md:px-16 max-w-[1900px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+    <section className="mb-16 sm:mb-24 lg:mb-32 overflow-hidden pt-12 sm:pt-16 lg:pt-20 border-t border-gray-100 text-black">
+      <div className="px-4 sm:px-6 md:px-12 lg:px-16 max-w-[1900px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-14 lg:mb-16 gap-6">
         <div>
-          <div className="flex items-center gap-2 mb-4">
+          <div className="flex items-center gap-2 mb-3 sm:mb-4">
             <span className="w-1.5 h-1.5 bg-black rounded-full"></span>
-            <span className="text-sm font-medium">Verified Credentials</span>
+            <span className="text-xs sm:text-sm font-medium">Verified Credentials</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-medium tracking-tight max-w-lg leading-[1.1]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight max-w-lg leading-[1.1]">
             I win global certifications and get recognised for my expertise
           </h2>
         </div>
-        <button className="bg-[#D4FF59]  transition-colors text-black px-6 py-2.5 rounded-full flex items-center gap-2 font-medium text-sm ">
+        <button className="bg-[#D4FF59]  transition-colors text-black px-5 sm:px-6 py-2.5 rounded-full flex items-center gap-2 font-medium text-xs sm:text-sm ">
           You could be the next <ArrowUpRight size={18} />
         </button>
       </div>
 
-      <div className="relative w-full overflow-hidden py-10">
-        <div className="animate-marquee gap-8 flex items-stretch" style={{ animationDirection: 'reverse', animationDuration: '45s' }}>
+      <div className="relative w-full overflow-hidden py-6 sm:py-10">
+        <div className="animate-marquee gap-4 sm:gap-6 lg:gap-8 flex items-stretch" style={{ animationDirection: 'reverse', animationDuration: '45s' }}>
           {[...certs, ...certs].map((cert, idx) => (
-            <div key={idx} className={`w-[200px] h-[280px] md:w-[300px] md:h-[400px] rounded-3xl ${cert.color} ${cert.text} p-2 flex flex-col flex-shrink-0 shadow-lg hover:!-translate-y-4 transition-transform duration-500 cursor-pointer`}>
-              <div className="border-2 border-current rounded-2xl w-full h-full p-6 flex flex-col justify-between opacity-80">
+            <div key={idx} className={`w-[220px] h-[300px] sm:w-[260px] sm:h-[340px] md:w-[300px] md:h-[400px] rounded-3xl ${cert.color} ${cert.text} p-2 flex flex-col flex-shrink-0 shadow-lg hover:!-translate-y-4 transition-transform duration-500 cursor-pointer`}>
+              <div className="border-2 border-current rounded-2xl w-full h-full p-4 sm:p-6 flex flex-col justify-between opacity-80">
                 <div className="flex justify-between items-start">
-                  <div className="text-4xl font-bold font-serif opacity-50 uppercase tracking-tighter">Cert.</div>
+                  <div className="text-3xl sm:text-4xl font-bold font-serif opacity-50 uppercase tracking-tighter">Cert.</div>
                   <div className="mt-1">{cert.icon}</div>
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase tracking-widest font-bold opacity-60 mb-2">
+                  <div className="text-[10px] uppercase tracking-widest font-bold opacity-60 mb-1.5 sm:mb-2">
                     {cert.category}
                   </div>
-                  <h3 className="text-lg sm:text-[20px] font-bold mb-2 tracking-tight leading-tight">
+                  <h3 className="text-base sm:text-lg md:text-[20px] font-bold mb-2 tracking-tight leading-tight">
                     {cert.title}
                   </h3>
-                  <div className="text-sm sm:text-[6px] font-medium mt-4 border-t border-current sm:pt-0 pt-2">
+                  <div className="text-xs sm:text-sm font-medium mt-3 sm:mt-4 border-t border-current pt-2 sm:pt-3">
                     {cert.issuer}
                   </div>
                 </div>

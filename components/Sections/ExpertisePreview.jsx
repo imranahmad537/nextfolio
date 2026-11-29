@@ -10,9 +10,9 @@ export default async function ExpertisePreview() {
   }));
 
   return (
-    <section className="bg-[#0a0a0a] text-white rounded-t-[4rem] p-6 md:p-16 font-sans mt-10">
+    <section className="bg-[#0a0a0a] text-white rounded-t-[2rem] sm:rounded-t-[3rem] lg:rounded-t-[4rem] px-4 sm:px-6 md:px-12 lg:px-16 py-10 sm:py-12 md:py-16 font-sans mt-8 sm:mt-10 overflow-hidden">
       {/* SEO HEADER */}
-      <header className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12 items-start">
+      <header className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 mb-10 md:mb-12 items-start">
         <div className="md:col-span-3 flex items-center gap-2">
           <span className="w-1.5 h-1.5 bg-[#D4FF59] rounded-full" />
           <span className="text-xs uppercase tracking-widest text-gray-300">
@@ -21,13 +21,13 @@ export default async function ExpertisePreview() {
         </div>
 
         <div className="md:col-span-5">
-          <h1 className="text-4xl md:text-3xl lg:text-4xl font-medium leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-medium leading-tight">
             Web Development & Digital Solutions That Grow Your Business
           </h1>
         </div>
 
-        <div className="md:col-span-4 flex flex-col items-start md:items-end gap-6">
-          <p className="text-gray-400 text-base md:text-lg max-w-[300px]">
+        <div className="md:col-span-4 flex flex-col items-start md:items-end gap-5 sm:gap-6">
+          <p className="text-gray-400 text-sm sm:text-base md:text-lg md:max-w-[300px] md:text-right">
             We build modern websites, scalable systems, and digital experiences that help businesses grow online.
           </p>
           <Link
@@ -45,9 +45,9 @@ export default async function ExpertisePreview() {
           <Link
             key={service.slug}
             href={`/services/${service.slug}`}
-            className="group border-b border-white/10 py-10 md:py-14 flex justify-start hover:text-[#D4FF59] transition-colors"
+            className="group border-b border-white/10 py-6 sm:py-8 md:py-10 lg:py-14 flex justify-start hover:text-[#D4FF59] transition-colors"
           >
-            <h2 className="text-4xl md:text-9xl font-bold tracking-tight group-hover:translate-x-[-12px] transition-transform">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-8xl xl:text-9xl font-bold tracking-tight group-hover:translate-x-[-8px] md:group-hover:translate-x-[-12px] transition-transform break-words">
               {/* Transforms "brand-identity" or "odoo erp" to "Brand Identity" or "Odoo Erp" */}
               {service.slug
                 .replace(/[-_]/g, ' ') // Optional: replaces dashes/underscores with spaces if your API names contain them

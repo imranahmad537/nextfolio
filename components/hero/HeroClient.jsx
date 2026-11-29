@@ -415,27 +415,27 @@ import { motion } from "framer-motion";
 
 const Hero = () => {
     return (
-        <div className="bg-black min-h-screen m-2 rounded-xl flex flex-col font-['Poppins']">
+        <div className="bg-black min-h-[100dvh] m-1.5 sm:m-2 rounded-xl flex flex-col font-['Poppins']">
             {/* Navbar: Matches image_38179e.png style */}
-            <nav className="w-full px-8 py-8 flex items-center justify-between text-white">
+            <nav className="w-full px-4 sm:px-8 py-6 sm:py-8 flex items-center justify-between text-white">
                 <div className="text-2xl font-bold">m</div>
                 {/* <div className="text-sm opacity-80 hidden md:block">
                     Software Developer & <br /> Digital Engineering Studio
                 </div> */}
-                <div className="flex items-center gap-6">
-                    <button className="px-5 py-2 rounded-full border border-white/20 hover:border-white transition-all text-sm">
-                        Let's talk
+                <div className="flex items-center gap-4 sm:gap-6">
+                    <button className="px-4 sm:px-5 py-2 rounded-full border border-white/20 hover:border-white transition-all text-xs sm:text-sm">
+                        Let&apos;s talk
                     </button>
-                    <button className="text-sm uppercase tracking-widest">Menu</button>
+                    <button className="text-xs sm:text-sm uppercase tracking-widest">Menu</button>
                 </div>
             </nav>
 
             {/* Hero Content: Build Launch Scale */}
-            <main className="flex-1 flex flex-col items-center justify-center px-6 text-center">
+            <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 md:px-10 text-center">
                 <motion.h1
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-white text-5xl md:text-7xl font-bold max-w-7xl "
+                    className="text-white text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold max-w-7xl leading-tight"
                 >
                     {/* <span className="text-[#D4FF59]">Build<span className="text-white">.</span></span>{' '}
                     <span className="text-[#D4FF59]"> Launch<span className="text-white">.</span></span>
@@ -450,7 +450,7 @@ const Hero = () => {
 
                 </motion.h1>
 
-                <p className="text-gray-400 mt-8 text-lg max-w-2xl">
+                <p className="text-gray-400 mt-5 sm:mt-8 text-sm sm:text-base md:text-lg max-w-2xl">
                     Your website. Your customers. Your operations. Your growth. We bring them together.                </p>
                 {/* Every Business Has a Problem. The Right System Makes It Disappear. */}
                 {/* Building the systems that help businesses attract customers, stay organized, and scale with confidence.                </p> */}

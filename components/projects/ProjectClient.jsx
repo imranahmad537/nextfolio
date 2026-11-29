@@ -3,101 +3,101 @@
 import React from "react";
 
 const projects = [
-    { id: 1, category: 'MERN STACK', title: 'ICG Chemical Website', description: 'Robust and scalable web presence.', image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80', link: '#' },
-    { id: 2, category: 'CORPORATE WEB', title: 'Strings Technologies Platform', description: 'High performance corporate visibility.', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80', link: '#' },
-    { id: 4, category: 'ODOO ERP', title: 'Medical Equipment ERP Solution', description: 'Streamlined healthcare operations.', image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80', link: '#' },
-    { id: 6, category: 'AI / ML', title: 'AI Resume Analyzer', description: 'Automated candidate evaluation.', image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80', link: '#' },
+  { id: 1, category: 'MERN STACK', title: 'ICG Chemical Website', description: 'Robust and scalable web presence.', image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80', link: '#' },
+  { id: 2, category: 'CORPORATE WEB', title: 'Strings Technologies Platform', description: 'High performance corporate visibility.', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80', link: '#' },
+  { id: 4, category: 'ODOO ERP', title: 'Medical Equipment ERP Solution', description: 'Streamlined healthcare operations.', image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80', link: '#' },
+  { id: 6, category: 'AI / ML', title: 'AI Resume Analyzer', description: 'Automated candidate evaluation.', image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80', link: '#' },
 ];
 
 export default function ProjectClient() {
-    return (
-        <section className="bg-white text-black py-16 md:py-24 px-6 md:px-16 relative">
-            <div className="max-w-[1500px] mx-auto">
+  return (
+    <section className="bg-white text-black py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-10 lg:px-16 relative">
+      <div className="max-w-[1500px] 2xl:max-w-[1680px] mx-auto">
 
-                {/* 1. MOBILE-ONLY HEADER: Placed above all cards on small screens */}
-                <div className="block md:hidden mb-12">
-                    <div className="flex items-center gap-2 mb-2">
-                        <span className="w-1 h-1 rounded-full bg-black" />
-                        <span className="text-sm font-medium tracking-widest">Our Work</span>
-                    </div>
-                    <h2 className="text-4xl sm:text-5xl font-medium tracking-tight leading-[0.95]">
-                        Take a look at<br /> our projects
-                    </h2>
-                </div>
+        {/* 1. MOBILE-ONLY HEADER: Placed above all cards on small screens */}
+        <div className="block md:hidden mb-8 sm:mb-12">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-black" />
+            <span className="text-xs sm:text-sm font-medium tracking-widest">Our Work</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-medium tracking-tight leading-[0.98]">
+            Take a look at<br /> our projects
+          </h2>
+        </div>
 
-                {/* 2. GRID CONTAINING CARDS */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
+        {/* 2. GRID CONTAINING CARDS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 md:gap-10 lg:gap-14 xl:gap-16 items-start">
 
-                    {/* LEFT COLUMN */}
-                    <div className="flex flex-col gap-12 md:gap-16">
-                        {projects.slice(0, 2).map((project) => (
-                            <ProjectCard key={project.id} project={project} />
-                        ))}
+          {/* LEFT COLUMN */}
+          <div className="flex flex-col gap-10 sm:gap-12 md:gap-12 lg:gap-16">
+            {projects.slice(0, 2).map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
 
-                        {/* DESKTOP-ONLY CTA: Rendered inside the left column for md screens and above */}
-                        <div className="hidden md:flex mt-8 flex-col items-start gap-6">
-                            <h3 className="text-5xl font-medium tracking-tight">Like what <br /> you see?</h3>
-                            <a
-                                href="/contact"
-                                className="inline-flex items-center gap-2 bg-[#D4FF59] text-black font-medium px-8 py-3 rounded-full text-sm hover:opacity-90 transition-opacity w-max"
-                            >
-                                Contact us ↗
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* RIGHT COLUMN */}
-                    <div className="flex flex-col gap-12 md:gap-16 pt-1">
-                        {/* DESKTOP-ONLY HEADER: Preserves original right-side desktop heading layout */}
-                        <div className="hidden md:block pl-8 lg:pl-16">
-                            <div className="flex items-center gap-2 mb-2">
-                                <span className="w-1 h-1 rounded-full bg-black" />
-                                <span className="text-sm font-medium tracking-widest">Our Work</span>
-                            </div>
-                            <h2 className="text-6xl md:text-7xl font-medium tracking-tight leading-[0.9]">
-                                Take a look at<br /> our projects
-                            </h2>
-                        </div>
-
-                        {projects.slice(2, 4).map((project) => (
-                            <ProjectCard key={project.id} project={project} />
-                        ))}
-                    </div>
-                </div>
-
-                {/* 3. MOBILE-ONLY CTA: Rendered directly after all 4 cards on small screens */}
-                <div className="flex md:hidden mt-16 flex-col items-center text-center gap-6">
-                    <h3 className="text-4xl font-medium tracking-tight">Like what <br /> you see?</h3>
-                    <a
-                        href="/contact"
-                        className="inline-flex items-center gap-2 bg-[#D4FF59] text-black font-medium px-8 py-3 rounded-full text-sm hover:opacity-90 transition-opacity w-max"
-                    >
-                        Contact us ↗
-                    </a>
-                </div>
-
+            {/* DESKTOP-ONLY CTA: Rendered inside the left column for md screens and above */}
+            <div className="hidden md:flex mt-4 lg:mt-8 flex-col items-start gap-5 lg:gap-6">
+              <h3 className="text-3xl lg:text-4xl xl:text-5xl font-medium tracking-tight leading-[1.05]">Like what <br /> you see?</h3>
+              <a
+                href="/contact-us"
+                className="inline-flex items-center gap-2 bg-[#D4FF59] text-black font-medium px-7 lg:px-8 py-3 rounded-full text-sm hover:opacity-90 transition-opacity w-max"
+              >
+                Contact us ↗
+              </a>
             </div>
-        </section>
-    );
+          </div>
+
+          {/* RIGHT COLUMN */}
+          <div className="flex flex-col gap-10 sm:gap-12 md:gap-12 lg:gap-16 md:pt-1">
+            {/* DESKTOP-ONLY HEADER: Preserves original right-side desktop heading layout */}
+            <div className="hidden md:block md:pl-4 lg:pl-10 xl:pl-16">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-black" />
+                <span className="text-xs lg:text-sm font-medium tracking-widest">Our Work</span>
+              </div>
+              <h2 className="text-4xl lg:text-6xl xl:text-7xl font-medium tracking-tight leading-[0.95] lg:leading-[0.9]">
+                Take a look at<br /> our projects
+              </h2>
+            </div>
+
+            {projects.slice(2, 4).map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </div>
+
+        {/* 3. MOBILE-ONLY CTA: Rendered directly after all 4 cards on small screens */}
+        <div className="flex md:hidden mt-12 sm:mt-16 flex-col items-center text-center gap-5 sm:gap-6">
+          <h3 className="text-3xl sm:text-4xl font-medium tracking-tight">Like what <br /> you see?</h3>
+          <a
+            href="/contact-us"
+            className="inline-flex items-center gap-2 bg-[#D4FF59] text-black font-medium px-8 py-3 rounded-full text-sm hover:opacity-90 transition-opacity w-max"
+          >
+            Contact us ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+  );
 }
 
 function ProjectCard({ project }) {
-    return (
-        <div className="group cursor-pointer">
-            <a href={project.link} className="block">
-                <div className="aspect-[4/3] rounded-[2rem] overflow-hidden mb-6 bg-gray-100">
-                    <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                </div>
-                <p className="text-sm text-gray-500 mb-2 font-medium">{project.category}</p>
-                <h3 className="text-2xl sm:text-3xl font-medium tracking-tighter mb-3">{project.title}</h3>
-                <p className="text-gray-600 text-sm max-w-sm">{project.description}</p>
-            </a>
+  return (
+    <div className="group cursor-pointer">
+      <a href={project.link} className="block">
+        <div className="aspect-[4/3] rounded-2xl sm:rounded-3xl lg:rounded-[2rem] overflow-hidden mb-4 sm:mb-5 lg:mb-6 bg-gray-100">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
         </div>
-    );
+        <p className="text-xs sm:text-sm text-gray-500 mb-1.5 sm:mb-2 font-medium">{project.category}</p>
+        <h3 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tighter mb-2 sm:mb-3">{project.title}</h3>
+        <p className="text-gray-600 text-sm md:text-base max-w-sm lg:max-w-md">{project.description}</p>
+      </a>
+    </div>
+  );
 }
 // 'use client';
 
@@ -296,7 +296,7 @@ function ProjectCard({ project }) {
 //                             )}
 
 //                             <span
-//                                 className={`text-xs md:text-sm font-medium leading-tight transition-colors duration-300 ${isActive ? 'text-gray-900 font-semibold' : 'text-gray-400 group-hover:text-gray-600'
+//                                 className={`text-xs md:text-sm font-medium leading-tight transition-colors duration-300 ${isActive ? 'text-gray-900 font-bold' : 'text-gray-400 group-hover:text-gray-600'
 //                                     }`}
 //                             >
 //                                 {project.title}
