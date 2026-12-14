@@ -3,7 +3,7 @@ import AboutIntro from "@/components/about/AboutIntro";
 import Stats from "@/components/about/Stats";
 import CareerJourney from "@/components/about/CareerJourney";
 import Vision from "@/components/about/Vision";
-import LifeStyle from "@/components/about/LifeStyle";
+// import LifeStyle from "@/components/about/LifeStyle";
 import Reviews from "@/components/about/Reviews";
 import Awards from "@/components/about/Awards";
 
@@ -16,7 +16,7 @@ export default function AboutPage() {
             <Stats />
             {/* <CareerJourney /> */}
             <Vision />
-            <LifeStyle />
+            {/* <LifeStyle /> */}
             <Reviews />
             <Awards />
         </div>

@@ -2,117 +2,131 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { ArrowUpRight, Moon, Sun } from "lucide-react";
+
+const LIGHT_NAV_LINKS = [
+  { label: "Services", href: "/services", badge: "13" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact-us" },
+];
+
+const OVERLAY_LINKS = [
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Contact Us", href: "/contact-us" },
+];
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isHero, setIsHero] = useState(true);
-  const lastScrollY = useRef(0);
+  const pathname = usePathname();
   const router = useRouter();
+  const isHomePage = pathname === "/" || pathname === "/hero";
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [isWithinHeroHeight, setIsWithinHeroHeight] = useState(true);
+  const [scrollState, setScrollState] = useState({
+    pathname,
+    direction: "up",
+  });
+  const [isDarkPill, setIsDarkPill] = useState(false);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       const heroThreshold = window.innerHeight * 0.8;
-      setIsHero(currentScrollY < heroThreshold);
-      lastScrollY.current = currentScrollY;
+
+      setIsWithinHeroHeight(currentScrollY < heroThreshold);
+
+      const delta = currentScrollY - lastScrollY.current;
+      if (Math.abs(delta) > 5) {
+        if (delta > 0 && currentScrollY > 80) {
+          setScrollState({ pathname, direction: "down" });
+        } else if (delta < 0) {
+          setScrollState({ pathname, direction: "up" });
+        }
+        lastScrollY.current = currentScrollY;
+      }
     };
 
+    lastScrollY.current = window.scrollY;
+    const rafId = window.requestAnimationFrame(handleScroll);
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); // set initial state
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [pathname]);
+
+  const isHero = isHomePage && isWithinHeroHeight;
+  const scrollDirection =
+    scrollState.pathname === pathname ? scrollState.direction : "up";
 
   const handleLetsTalk = () => {
     setIsOpen(false);
     router.push("/contact-us");
   };
 
+  // Other than the hero section: show the light pill bar when scrolling up (or at top of subpages),
+  // otherwise collapse to only the right-side pill.
+  const showLightPillNavbar = !isHero && scrollDirection === "up";
+  const showRightPill = !isHero && !showLightPillNavbar;
+
   return (
     <>
-      {/* ── STATE 1: HERO FULL-WIDTH BAR ── */}
-      <motion.nav
-        id="navbar-element"
-        animate={{
-          y: isHero ? 0 : -120,
-          opacity: isHero ? 1 : 0,
-        }}
-        transition={{ duration: 0.35, ease: "easeInOut" }}
-        style={{ pointerEvents: isHero ? "auto" : "none" }}
-        className="fixed m-2 top-0 left-0 w-[calc(100%-16px)] z-[100] px-6 py-4 md:py-5 md:px-12 rounded-full md:rounded-xl bg-black text-white"
-      >
-        <div className="flex items-center justify-between max-w-[1600px] mx-auto">
-          {/* Logo */}
-          <Link href="/" className="font-bold text-xl md:text-2xl shrink-0">
-            <span className="text-[#D4FF59]">x</span>Developer
-          </Link>
-
-          {/* Centre tagline — desktop only */}
-          <div className="hidden md:flex items-center gap-2 text-[15px] font-medium">
-            <span>Website Development</span>
-            <span className="text-[#D4FF59]">&</span>
-            <span>Odoo ERP Solutions</span>
-          </div>
-
-          {/* Right actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Link
-              href="/contact-us"
-              className="flex items-center gap-2 pl-1 pr-4 py-1 rounded-full bg-white text-black hover:bg-[#D4FF59] transition-colors"
-            >
-              <div className="w-7 h-7 rounded-full bg-[#D4FF59] overflow-hidden flex items-center justify-center shrink-0">
-                <img
-                  src="/myprofile.jpeg"
-                  alt="Profile"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <span className="text-sm font-medium tracking-wide whitespace-nowrap">
-                Let&apos;s talk
-              </span>
+      <div id="navbar-element">
+        {/* ── STATE 1: HERO FULL-WIDTH BLACK BAR ── */}
+        <motion.nav
+          initial={false}
+          animate={{
+            y: isHero ? 0 : -120,
+            opacity: isHero ? 1 : 0,
+          }}
+          transition={{ duration: 0.35, ease: "easeInOut" }}
+          style={{ pointerEvents: isHero ? "auto" : "none" }}
+          className="fixed m-2 top-0 left-0 w-[calc(100%-16px)] z-[100] px-6 py-4 md:py-5 md:px-12 rounded-full md:rounded-xl bg-black text-white"
+        >
+          <div className="flex items-center justify-between max-w-[1600px] mx-auto">
+            {/* Logo */}
+            <Link href="/" className="font-bold text-xl md:text-2xl shrink-0">
+              <span className="text-[#D4FF59]">x</span>Developer
             </Link>
 
-            <button
-              onClick={() => setIsOpen(true)}
-              aria-label="Open Menu"
-              className="flex items-center gap-1.5 text-sm font-medium hover:opacity-70 transition-opacity"
-            >
-              {/* hamburger lines */}
-              <div className="flex flex-col gap-[5px] items-end">
-                <div className="w-5 h-[1.5px] bg-white rounded-full" />
-                <div className="w-3.5 h-[1.5px] bg-white rounded-full" />
-              </div>
-              <span className="hidden sm:inline">Menu</span>
-            </button>
-          </div>
-        </div>
-      </motion.nav>
+            {/* Centre tagline — desktop only */}
+            <div className="hidden md:block pl-40 text-[16px] font-medium overflow-hidden cursor-default">
+              <motion.p
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}
+                className="relative text-white"
+              >
+                Website Development &amp; Odoo ERP Solutions
+                <motion.span
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.8, delay: 1.2, ease: "easeOut" }}
+                  className="absolute bottom-0 left-0 h-[1px] w-full bg-gradient-to-r from-[#D4FF59] to-transparent origin-left"
+                />
+              </motion.p>
+            </div>
 
-      {/* ── STATE 2: FLOATING PILL (after hero) ── */}
-      <AnimatePresence>
-        {!isHero && (
-          <motion.div
-            key="floating-pill"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed top-4 right-4 md:top-5 md:right-8 z-[100] flex items-center pointer-events-none"
-          >
-            <div className="pointer-events-auto flex items-center gap-2.5 bg-black/95 backdrop-blur-md text-white rounded-full shadow-lg border border-white/15 px-3 py-2 shrink-0">
+            {/* Right actions */}
+            <div className="flex items-center gap-2 sm:gap-3">
               <Link
                 href="/contact-us"
-                className="flex items-center gap-2.5 pl-1 pr-4 py-1 rounded-full bg-white text-black hover:bg-[#D4FF59] transition-colors"
+                className="flex items-center gap-2 pl-1 pr-4 py-1 rounded-full bg-white text-black hover:bg-[#D4FF59] transition-colors"
               >
-                <div className="w-7 h-7 rounded-full bg-[#D4FF59] overflow-hidden flex items-center justify-center">
+                <div className="w-7 h-7 rounded-full bg-[#D4FF59] overflow-hidden flex items-center justify-center shrink-0">
                   <img
                     src="/myprofile.jpeg"
                     alt="Profile"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="text-sm font-medium tracking-wide">
+                <span className="text-sm font-medium tracking-wide whitespace-nowrap">
                   Let&apos;s talk
                 </span>
               </Link>
@@ -120,17 +134,170 @@ const Navbar = () => {
               <button
                 onClick={() => setIsOpen(true)}
                 aria-label="Open Menu"
-                className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors group"
+                className="flex items-center gap-1.5 text-sm font-medium hover:opacity-70 transition-opacity"
               >
                 <div className="flex flex-col gap-[5px] items-end">
-                  <div className="w-5 h-[1.5px] bg-white rounded-full transition-all duration-300 group-hover:w-3.5" />
-                  <div className="w-3.5 h-[1.5px] bg-white rounded-full transition-all duration-300 group-hover:w-5" />
+                  <div className="w-5 h-[1.5px] bg-white rounded-full" />
+                  <div className="w-3.5 h-[1.5px] bg-white rounded-full" />
                 </div>
+                <span className="hidden sm:inline">Menu</span>
               </button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </motion.nav>
+
+        {/* ── STATE 2: LIGHT PILL NAVBAR (non-hero scroll up / subpage top) ── */}
+        <AnimatePresence>
+          {showLightPillNavbar && (
+            <motion.nav
+              key="light-pill-navbar"
+              initial={{ opacity: 0, y: -32 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -32 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className={`fixed top-3 md:top-4 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-24px)] md:w-[calc(100%-48px)] max-w-[1440px] rounded-full px-5 sm:px-8 py-2.5 sm:py-3 backdrop-blur-md transition-colors duration-300 ${isDarkPill
+                ? "bg-[#141414]/95 text-white border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
+                : "bg-[#F4F4F4]/95 text-black border border-black/[0.06] shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
+                }`}
+            >
+              <div className="flex items-center justify-between gap-4">
+                {/* Left: Brand */}
+                <Link
+                  href="/"
+                  className="font-bold text-xl md:text-2xl tracking-tight shrink-0"
+                >
+                  <span className={isDarkPill ? "text-[#D4FF59]" : "text-black"}>
+                    x
+                  </span>
+                  Developer.
+                </Link>
+
+                {/* Center: Navigation Links (Desktop) */}
+                <div className="hidden md:flex items-center gap-7 lg:gap-10 text-[15px] font-medium">
+                  {LIGHT_NAV_LINKS.map((item) => {
+                    const isActive =
+                      pathname === item.href ||
+                      (item.href !== "/" && pathname?.startsWith(item.href));
+
+                    return (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        className={`relative transition-opacity hover:opacity-100 ${isActive ? "opacity-100" : "opacity-80"
+                          }`}
+                      >
+                        {item.label}
+                        {item.badge && (
+                          <span className="absolute -top-2.5 -right-4 bg-[#D4FF59] text-black text-[10px] font-bold px-1.5 py-[1px] rounded-full leading-tight">
+                            {item.badge}
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
+
+                {/* Right: Theme Toggle + Connected Lime CTA Pill + Mobile Menu */}
+                <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setIsDarkPill((prev) => !prev)}
+                    aria-label="Toggle navbar appearance"
+                    className={`hidden md:flex items-center justify-center w-8 h-8 rounded-full transition-colors ${isDarkPill ? "hover:bg-white/10" : "hover:bg-black/5"
+                      }`}
+                  >
+                    {isDarkPill ? (
+                      <Sun className="w-4 h-4" />
+                    ) : (
+                      <Moon className="w-4 h-4 fill-current" />
+                    )}
+                  </button>
+
+                  <Link
+                    href="/contact-us"
+                    className="group flex items-center gap-2 sm:gap-2.5 pl-1 pr-1.5 py-1 rounded-full bg-black text-white border border-white/15 hover:bg-[#D4FF59] hover:text-black hover:border-transparent transition-colors duration-300 shadow-sm"
+                  >
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#D4FF59] overflow-hidden flex items-center justify-center shrink-0">
+                      <img
+                        src="/myprofile.jpeg"
+                        alt="Profile"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <span className="text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap">
+                      Let&apos;s talk
+                    </span>
+                    <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#D4FF59] text-black group-hover:bg-black group-hover:text-[#D4FF59] flex items-center justify-center shrink-0 transition-colors duration-300">
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
+                    </span>
+                  </Link>
+
+                  <button
+                    onClick={() => setIsOpen(true)}
+                    aria-label="Open Menu"
+                    className={`md:hidden w-9 h-9 rounded-full flex items-center justify-center transition-colors ${isDarkPill ? "hover:bg-white/10" : "hover:bg-black/5"
+                      }`}
+                  >
+                    <div className="flex flex-col gap-[5px] items-end">
+                      <div
+                        className={`w-5 h-[1.5px] rounded-full ${isDarkPill ? "bg-white" : "bg-black"
+                          }`}
+                      />
+                      <div
+                        className={`w-3.5 h-[1.5px] rounded-full ${isDarkPill ? "bg-white" : "bg-black"
+                          }`}
+                      />
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+
+        {/* ── STATE 3: FLOATING RIGHT-SIDE PILL (scroll down / default non-hero) ── */}
+        <AnimatePresence>
+          {showRightPill && (
+            <motion.div
+              key="floating-pill"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="fixed top-4 right-4 md:top-5 md:right-8 z-[100] flex items-center pointer-events-none"
+            >
+              <div className="pointer-events-auto flex items-center gap-2.5 bg-black/95 backdrop-blur-md text-white rounded-full shadow-lg border border-white/15 px-3 py-2 shrink-0">
+                <Link
+                  href="/contact-us"
+                  className="flex items-center gap-2.5 pl-1 pr-4 py-1 rounded-full bg-white text-black hover:bg-[#D4FF59] transition-colors"
+                >
+                  <div className="w-7 h-7 rounded-full bg-[#D4FF59] overflow-hidden flex items-center justify-center">
+                    <img
+                      src="/myprofile.jpeg"
+                      alt="Profile"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <span className="text-sm font-medium tracking-wide">
+                    Let&apos;s talk
+                  </span>
+                </Link>
+
+                <button
+                  onClick={() => setIsOpen(true)}
+                  aria-label="Open Menu"
+                  className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors group"
+                >
+                  <div className="flex flex-col gap-[5px] items-end">
+                    <div className="w-5 h-[1.5px] bg-white rounded-full transition-all duration-300 group-hover:w-3.5" />
+                    <div className="w-3.5 h-[1.5px] bg-white rounded-full transition-all duration-300 group-hover:w-5" />
+                  </div>
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       {/* ── FULLSCREEN MENU OVERLAY ── */}
       <AnimatePresence>
@@ -197,12 +364,7 @@ const Navbar = () => {
 
             {/* Menu Links */}
             <div className="flex-1 flex flex-col items-center justify-center gap-4">
-              {[
-                { label: "Work", href: "/work" },
-                { label: "About", href: "/about" },
-                { label: "Services", href: "/services" },
-                { label: "Contact Us", href: "/contact-us" },
-              ].map((item) => (
+              {OVERLAY_LINKS.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}

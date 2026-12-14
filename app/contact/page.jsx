@@ -105,13 +105,13 @@ export default function ContactUs() {
   return (
     <div
       id="contact"
-      className="w-full min-h-[100dvh] bg-white text-black font-poppins selection:bg-lime-300 py-6 md:py-8 flex flex-col justify-center"
+      className="w-full min-h-[100dvh] bg-white text-black font-poppins selection:bg-lime-300 pt-22 pb-6 md:pt-24 md:pb-8 flex flex-col justify-center"
     >
       <div className="max-w-[1900px] w-full mx-auto px-6 md:px-16 flex flex-col gap-2">
         {/* TOP SECTION */}
-        <div className="flex flex-row justify-between items-start w-full mb-2">
+        <div className="flex flex-row justify-between items-start w-full mb-1">
           <div className="flex flex-row items-start w-full">
-            <div className="flex items-center gap-1.5 pt-6 md:pt-12 shrink-0">
+            <div className="flex items-center gap-1.5 pt-3 md:pt-6 shrink-0">
               <div className="w-1.5 h-1.5 bg-black rounded-full" />
               <span className="text-xs md:text-sm font-medium text-black">
                 Contact
@@ -119,14 +119,14 @@ export default function ContactUs() {
             </div>
 
             <div className="w-full">
-              <h1 className="text-6xl md:text-9xl lg:text-[11rem] font-medium tracking-tight leading-[0.82] text-black w-full">
-                <span className="block pl-24 md:pl-48 lg:pl-64">
+              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[6.25rem] xl:text-[7.5rem] font-medium tracking-tight leading-[0.88] text-black w-full">
+                <span className="block pl-14 sm:pl-24 md:pl-36 lg:pl-48">
                   It&apos;s nice to
                 </span>
-                <span className="block pl-12 md:pl-24 lg:pl-32">
+                <span className="block pl-6 sm:pl-12 md:pl-20 lg:pl-24">
                   meet ya
-                  <div className="inline-flex items-center justify-center bg-[#D4FF59] rounded-full w-14 h-14 md:w-28 md:h-28 ml-6 md:ml-10 align-middle hover:scale-105 transition-transform duration-500 cursor-pointer shadow-lg">
-                    <ArrowDownRight className="w-8 h-8 md:w-16 md:h-16 text-black" />
+                  <div className="inline-flex items-center justify-center bg-[#D4FF59] rounded-full w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 ml-4 md:ml-8 align-middle hover:scale-105 transition-transform duration-500 cursor-pointer shadow-lg">
+                    <ArrowDownRight className="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 lg:w-11 lg:h-11 text-black" />
                   </div>
                 </span>
               </h1>
@@ -134,13 +134,13 @@ export default function ContactUs() {
           </div>
         </div>
 
-        <div className="w-full h-px bg-gray-100/80 my-2 md:my-3" />
+        <div className="w-full h-px bg-gray-100/80 my-2" />
 
         {/* BOTTOM SECTION */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 items-start">
           {/* LEFT */}
-          <div className="lg:col-span-5 flex flex-col gap-5 pt-1">
-            <p className="text-lg md:text-[1.35rem] text-black/65 leading-relaxed font-light max-w-md">
+          <div className="lg:col-span-5 flex flex-col gap-4 pt-1">
+            <p className="text-base md:text-xl text-black/65 leading-relaxed font-light max-w-md">
               Have a question, idea, or project in mind? I&apos;d love to hear
               from you. <br />
               Fill out the form below with your details, and I&apos;ll get back
@@ -153,7 +153,7 @@ export default function ContactUs() {
               </span>
               <a
                 href="mailto:itsimran.dev@gmail.com"
-                className="text-lg md:text-xl font-bold text-black border-b border-gray-200 hover:border-black transition-all inline-block"
+                className="text-base md:text-xl font-bold text-black border-b border-gray-200 hover:border-black transition-all inline-block"
               >
                 itsimran.dev@gmail.com
               </a>
@@ -165,7 +165,7 @@ export default function ContactUs() {
             <form
               id="contact-form"
               onSubmit={handleSubmit}
-              className="flex flex-col gap-3"
+              className="flex flex-col gap-2.5"
             >
               <input
                 type="text"
@@ -178,7 +178,7 @@ export default function ContactUs() {
                 className="hidden"
               />
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
                 <input
                   name="name"
                   type="text"
@@ -186,7 +186,7 @@ export default function ContactUs() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Name"
-                  className="w-full border-b border-gray-200 py-2.5 focus:outline-none focus:border-black transition-all text-base md:text-lg bg-transparent"
+                  className="w-full border-b border-gray-200 py-2 focus:outline-none focus:border-black transition-all text-base md:text-lg bg-transparent"
                 />
 
                 <input
@@ -196,7 +196,7 @@ export default function ContactUs() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Email Address"
-                  className="w-full border-b border-gray-200 py-2.5 focus:outline-none focus:border-black transition-all text-base md:text-lg bg-transparent"
+                  className="w-full border-b border-gray-200 py-2 focus:outline-none focus:border-black transition-all text-base md:text-lg bg-transparent"
                 />
 
                 <input
@@ -205,10 +205,10 @@ export default function ContactUs() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="Phone (Optional)"
-                  className="w-full md:col-span-2 border-b border-gray-200 py-2.5 focus:outline-none focus:border-black transition-all text-base md:text-lg bg-transparent"
+                  className="w-full md:col-span-2 border-b border-gray-200 py-2 focus:outline-none focus:border-black transition-all text-base md:text-lg bg-transparent"
                 />
 
-                <div className="md:col-span-2 flex flex-col gap-2.5 py-2">
+                <div className="md:col-span-2 flex flex-col gap-2 py-1.5">
                   <p className="text-xs md:text-sm font-medium tracking-[0.08em] text-black/70 ml-1">
                     What can we help you with?
                   </p>
@@ -217,11 +217,10 @@ export default function ContactUs() {
                     {serviceOptions.map((service) => (
                       <label
                         key={service}
-                        className={`cursor-pointer px-4 md:px-5 py-1.5 md:py-2 rounded-full border text-xs md:text-sm font-medium transition-all duration-500 ${
-                          formData.services.includes(service)
+                        className={`cursor-pointer px-4 py-1.5 rounded-full border text-xs md:text-sm font-medium transition-all duration-500 ${formData.services.includes(service)
                             ? "bg-black border-black text-[#D4FF59]"
                             : "bg-white border-gray-200 text-black/60"
-                        }`}
+                          }`}
                       >
                         <input
                           type="checkbox"
@@ -242,14 +241,14 @@ export default function ContactUs() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell us about your project"
-                  className="w-full md:col-span-2 border-b border-gray-200 py-2.5 focus:outline-none focus:border-black transition-all text-base md:text-lg bg-transparent resize-none"
+                  className="w-full md:col-span-2 border-b border-gray-200 py-2 focus:outline-none focus:border-black transition-all text-base md:text-lg bg-transparent resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="mt-1 bg-black hover:bg-[#D4FF59] hover:text-black text-white px-10 py-3.5 rounded-full font-bold text-xs md:text-[13px] uppercase tracking-widest transition-all duration-500 flex items-center gap-2 w-fit"
+                className="mt-2 bg-black hover:bg-[#D4FF59] hover:text-black text-white px-8 py-3 rounded-full font-bold text-xs md:text-[13px] uppercase tracking-widest transition-all duration-500 flex items-center gap-2 w-fit"
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
                 {!isSubmitting && <ArrowRight size={15} />}
