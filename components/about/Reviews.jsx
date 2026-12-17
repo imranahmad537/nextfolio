@@ -56,13 +56,13 @@ export default function Reviews() {
             {marqueeReviews.map((review, idx) => (
               <div
                 key={idx}
-                className={`${review.color} p-7 sm:p-8 md:p-10 rounded-[2.25rem] md:rounded-[3rem] w-[290px] sm:w-[350px] md:w-[450px] min-h-[320px] sm:min-h-[350px] md:min-h-[450px] flex flex-col justify-between flex-shrink-0 cursor-grab active:cursor-grabbing hover:shadow-lg transition-all`}
+                className={`${review.color} p-6 sm:p-7 md:p-8 rounded-[2rem] md:rounded-[2.5rem] w-[290px] sm:w-[350px] md:w-[440px] min-h-[250px] sm:min-h-[270px] md:min-h-[310px] flex flex-col justify-between flex-shrink-0 cursor-grab active:cursor-grabbing hover:shadow-lg transition-all`}
               >
                 <div>
-                  <div className="text-xl sm:text-2xl tracking-widest mb-5 sm:mb-6">
+                  <div className="text-xl sm:text-2xl tracking-widest mb-3 sm:mb-4">
                     {review.stars}
                   </div>
-                  <p className="text-base sm:text-lg md:text-xl leading-relaxed tracking-tight mb-8 sm:mb-12">
+                  <p className="text-base sm:text-lg md:text-[19px] leading-relaxed tracking-tight mb-6 sm:mb-7">
                     {review.text}
                   </p>
                 </div>
