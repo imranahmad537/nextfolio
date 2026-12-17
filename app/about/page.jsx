@@ -18,7 +18,7 @@ export default function AboutPage() {
             <Vision />
             {/* <LifeStyle /> */}
             <Reviews />
-            <Awards />
+            {/* <Awards /> */}
         </div>
     );
 }
