@@ -91,20 +91,22 @@ const Footer = () => {
           <div className="lg:col-span-3">
             <h3 className="text-xs font-bold text-white/30 uppercase tracking-[0.2em] mb-6">Get in touch</h3>
             <div className="space-y-4">
-              <a href="tel:01942894596" className="flex items-center group text-lg text-white/70 hover:text-white transition-colors">
-                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center mr-4 group-hover:bg-[#B8F146]/20 transition-colors">
+              <a href="tel:00923131240764" className="flex items-center group text-lg text-white/70 hover:text-white transition-colors">
+                <div className="w-10 h-10 shrink-0 rounded-full bg-white/5 flex items-center justify-center mr-4 group-hover:bg-[#B8F146]/20 transition-colors">
                   <Phone size={18} className="group-hover:text-[#B8F146]" />
                 </div>
-                0092 313 1240764
+                <span>0092 313 1240764</span>
               </a>
-              <a href="mailto:hello@madebyshape.co.uk" className="flex items-center group text-lg text-white/70 hover:text-white transition-colors">
-                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center mr-4 group-hover:bg-[#B8F146]/20 transition-colors">
+
+              <a href="mailto:itsimran.dev@gmail.com" className="flex items-center group text-lg text-white/70 hover:text-white transition-colors">
+                <div className="w-10 h-10 shrink-0 rounded-full bg-white/5 flex items-center justify-center mr-4 group-hover:bg-[#B8F146]/20 transition-colors">
                   <Mail size={18} className="group-hover:text-[#B8F146]" />
                 </div>
-                itsimran.dev@gmail.com
+                <span className="break-all">itsimran.dev@gmail.com</span>
               </a>
+
               <div className="flex items-start group text-lg text-white/70 leading-relaxed">
-                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center mr-4 shrink-0 mt-1">
+                <div className="w-10 h-10 shrink-0 rounded-full bg-white/5 flex items-center justify-center mr-4 mt-1">
                   <MapPin size={18} />
                 </div>
                 <span>Peshawar, <br /> Khyber Pakhtunkhwa, Pakistan</span>
