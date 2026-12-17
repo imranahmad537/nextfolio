@@ -98,11 +98,11 @@ const Footer = () => {
                 <span>0092 313 1240764</span>
               </a>
 
-              <a href="mailto:itsimran.dev@gmail.com" className="flex items-center group text-lg text-white/70 hover:text-white transition-colors">
+              <a href="mailto:itsimran.dev@gmail.com" className="flex items-center group text-white/70 hover:text-white transition-colors">
                 <div className="w-10 h-10 shrink-0 rounded-full bg-white/5 flex items-center justify-center mr-4 group-hover:bg-[#B8F146]/20 transition-colors">
                   <Mail size={18} className="group-hover:text-[#B8F146]" />
                 </div>
-                <span className="break-all">itsimran.dev@gmail.com</span>
+                <span className="whitespace-nowrap text-sm sm:text-base xl:text-lg">itsimran.dev@gmail.com</span>
               </a>
 
               <div className="flex items-start group text-lg text-white/70 leading-relaxed">
