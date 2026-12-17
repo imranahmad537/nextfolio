@@ -1,4 +1,4 @@
-﻿// "use client";
+// "use client";
 // import React, { useState, useEffect, useRef } from "react";
 // import { ArrowRight, Copy, Check } from "lucide-react";
 // import { motion } from "framer-motion";
@@ -415,12 +415,15 @@ import { motion } from "framer-motion";
 
 const Hero = () => {
     return (
-        <div className="bg-black min-h-[100dvh] m-1.5 sm:m-2 rounded-xl flex flex-col font-['Poppins']">
+        <div
+            id="hero-section"
+            className="bg-black min-h-[420px] sm:min-h-[520px] md:min-h-[100dvh] m-1.5 sm:m-2 rounded-xl flex flex-col font-['Poppins']"
+        >
             {/* Spacer so content clears the fixed global Navbar */}
-            <div className="h-20 md:h-24 shrink-0" />
+            <div className="h-18 sm:h-20 md:h-24 shrink-0" />
 
             {/* Hero Content */}
-            <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 md:px-10 pb-10 sm:pb-0 text-center min-h-0">
+            <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 md:px-10 py-12 sm:py-16 md:py-0 text-center min-h-0">
                 <motion.h1
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}

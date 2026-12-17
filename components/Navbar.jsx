@@ -37,7 +37,10 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      const heroThreshold = window.innerHeight * 0.8;
+      const heroEl = document.getElementById("hero-section");
+      const heroThreshold = heroEl
+        ? Math.max(heroEl.offsetHeight - 80, 120)
+        : window.innerHeight * 0.8;
 
       setIsWithinHeroHeight(currentScrollY < heroThreshold);
 
