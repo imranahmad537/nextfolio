@@ -118,7 +118,7 @@ const Footer = () => {
           {/* <p className="lg:text-9xl text-5xl text-white/30 ">
             <span className="text-[#B8F146]">x</span>Developer
           </p> */}
-          <p className="lg:text-9xl text-5xl font-semibold text-white">
+          <p className="lg:text-8xl text-5xl font-semibold text-white">
             Empowering Since 2022
           </p>
           {/* <div className="flex space-x-8 text-sm text-white/40 uppercase tracking-widest font-medium">
