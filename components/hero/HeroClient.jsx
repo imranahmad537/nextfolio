@@ -1,4 +1,4 @@
-// "use client";
+﻿// "use client";
 // import React, { useState, useEffect, useRef } from "react";
 // import { ArrowRight, Copy, Check } from "lucide-react";
 // import { motion } from "framer-motion";
@@ -407,12 +407,9 @@
 // };
 
 // export default HeroClient;
-
 "use client";
-
 import React from "react";
 import { motion } from "framer-motion";
-
 const Hero = () => {
     return (
         <div
