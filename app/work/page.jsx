@@ -143,7 +143,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Image from "next/image";
+import ProjectMedia from "@/components/projects/ProjectMedia";
 
 // Refined categories tailored to your specific project list
 const categories = [
@@ -305,9 +305,8 @@ export default function WorkPage() {
                             className="relative overflow-hidden rounded-[2.5rem] aspect-[4/3] md:aspect-[5/4] bg-gray-100 group block"
                         >
                             {/* Note: Use standard <img> if next/image throws Unsplash domain errors, or configure next.config.js */}
-                            <img
-                                src={project.imageUrl}
-                                alt={project.title}
+                            <ProjectMedia
+                                project={project}
                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                             />
 
@@ -357,9 +356,8 @@ export default function WorkPage() {
                             rel="noopener noreferrer"
                             className="relative overflow-hidden rounded-[2.5rem] aspect-[4/3] bg-gray-100 group block"
                         >
-                            <img
-                                src={project.imageUrl}
-                                alt={project.title}
+                            <ProjectMedia
+                                project={project}
                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                             />
 

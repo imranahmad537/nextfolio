@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import ProjectMedia from "./ProjectMedia";
 
 const projects = [
   { id: 1, category: 'MERN STACK', title: 'ICG Chemical Website', description: 'Robust and scalable web presence.', image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80', link: '#' },
@@ -86,9 +87,8 @@ function ProjectCard({ project }) {
     <div className="group cursor-pointer">
       <a href={project.link} className="block">
         <div className="aspect-[4/3] rounded-2xl sm:rounded-3xl lg:rounded-[2rem] overflow-hidden mb-4 sm:mb-5 lg:mb-6 bg-gray-100">
-          <img
-            src={project.image}
-            alt={project.title}
+          <ProjectMedia
+            project={project}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           />
         </div>

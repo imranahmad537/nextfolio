@@ -44,6 +44,10 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+function cleanEnv(value: string | undefined): string | undefined {
+  return value?.trim().replace(/^["']|["']$/g, "");
+}
+
 export async function POST(request: Request) {
   try {
     const clientIp = getClientIp(request);
@@ -112,12 +116,12 @@ export async function POST(request: Request) {
       );
     }
 
-    const resendApiKey = process.env.RESEND_API_KEY?.trim();
+    const resendApiKey = cleanEnv(process.env.RESEND_API_KEY);
     const fromEmail =
-      process.env.RESEND_FROM_EMAIL?.trim() ||
-      "xDeveloper Portfolio <onboarding@resend.dev>";
+      cleanEnv(process.env.RESEND_FROM_EMAIL) ||
+      "xDeveloper Portfolio <contact@xdeveloper.space>";
     const receiverEmail =
-      process.env.CONTACT_TO_EMAIL?.trim() || "itsimran.dev@gmail.com";
+      cleanEnv(process.env.CONTACT_TO_EMAIL) || "itsimran.dev@gmail.com";
 
     if (!resendApiKey) {
       return Response.json(
@@ -182,20 +186,37 @@ export async function POST(request: Request) {
     });
 
     if (!resendResponse.ok) {
-      const errorPayload = await resendResponse.json().catch(() => null);
+      const errorPayload = (await resendResponse.json().catch(() => null)) as {
+        message?: string;
+        name?: string;
+      } | null;
       console.error("Resend API error:", resendResponse.status, errorPayload);
-      return Response.json(
-        { error: "Unable to send your message right now. Please try again later." },
-        { status: 502 }
-      );
+
+      const reason = errorPayload?.message
+        ? ` (Resend ${resendResponse.status}: ${errorPayload.message})`
+        : ` (Resend ${resendResponse.status})`;
+
+      const clientMessage =
+        resendResponse.status === 401 || resendResponse.status === 403
+          ? `Email service configuration error. Check RESEND_API_KEY and verified sender domain.${reason}`
+          : `Unable to send your message right now.${reason}`;
+
+      return Response.json({ error: clientMessage }, { status: 502 });
     }
 
     return Response.json({ ok: true });
   } catch (error) {
     console.error("Contact form email error:", error);
+    const isTimeout =
+      error instanceof Error &&
+      (error.name === "TimeoutError" || error.name === "AbortError");
     return Response.json(
-      { error: "Unable to send your message right now. Please try again later." },
-      { status: 500 }
+      {
+        error: isTimeout
+          ? "Email request timed out. Please try again."
+          : "Unable to send your message right now. Please try again later.",
+      },
+      { status: isTimeout ? 504 : 500 }
     );
   }
 }

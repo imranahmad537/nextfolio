@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import ProjectMedia from '@/components/projects/ProjectMedia';
 
 const projects = [
     {
@@ -145,11 +146,10 @@ export default function ProjectCarousel() {
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
             >
-                {/* Background Image */}
+                {/* Background Image / Video */}
                 <div className="absolute inset-0 w-full h-full">
-                    <img
-                        src={activeProject.image}
-                        alt={activeProject.title}
+                    <ProjectMedia
+                        project={activeProject}
                         className="w-full h-full object-cover object-center opacity-40 md:opacity-80 transition-opacity duration-500"
                     />
                 </div>
