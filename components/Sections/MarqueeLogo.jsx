@@ -3,9 +3,9 @@
 import React from "react";
 
 const logos = [
-    "/string.jfif", "/navttc2.PNG", "/smit.png", "/certiport.webp",
+    "/string.jfif", "/navttc2.PNG", "/smit.png", "/CHFI_ECC.png", "/certiport.webp",
     "/nccs.png", "/pseb.jpeg", "/pearson.svg", "/pm.png",
-    "/certnexus.png", "/fgc.jpg", "/kpitb3.jpeg"
+    "/certnexus.png", "/fgc.jpg", "edwardes.png", "/kpitb3.jpeg"
 ];
 
 const LogoMarquee = () => {
@@ -38,12 +38,12 @@ const LogoMarquee = () => {
                     {[...logos, ...logos].map((logo, index) => (
                         <div
                             key={index}
-                            className="flex-shrink-0 w-32 md:w-40 flex items-center justify-center opacity-80 hover:opacity-100 transition-all duration-500"
+                            className="flex-shrink-0 w-32 md:w-40 flex items-center justify-center  hover:opacity-100 transition-all duration-500"
                         >
                             <img
                                 src={logo}
                                 alt={`logo-${index}`}
-                                className="h-10 md:h-15 w-auto object-contain"
+                                className="h-25 20:h-15 w-auto object-contain"
                             />
                         </div>
                     ))}

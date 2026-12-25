@@ -1,16 +1,83 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
+import { ArrowUpRight } from "lucide-react";
 import ProjectMedia from "./ProjectMedia";
 
 const projects = [
-  { id: 1, category: 'MERN STACK', title: 'ICG Chemical Website', description: 'Robust and scalable web presence.', image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80', link: '#' },
+  { id: 1, category: 'MERN STACK', title: 'ICG Chemical Website', description: 'Robust and scalable web presence.', image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80', link: 'https://www.icgchemicals.com', video: '/icg_chemical.mp4' },
   { id: 2, category: 'CORPORATE WEB', title: 'Strings Technologies Platform', description: 'High performance corporate visibility.', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80', link: '#' },
   { id: 4, category: 'ODOO ERP', title: 'Medical Equipment ERP Solution', description: 'Streamlined healthcare operations.', image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80', link: '#' },
   { id: 6, category: 'AI / ML', title: 'AI Resume Analyzer', description: 'Automated candidate evaluation.', image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80', link: '#' },
 ];
 
+const PROJECTS_PER_SLIDE = 4;
+
+const slides = Array.from(
+  { length: Math.ceil(projects.length / PROJECTS_PER_SLIDE) },
+  (_, slideIdx) => {
+    const chunk = projects.slice(
+      slideIdx * PROJECTS_PER_SLIDE,
+      slideIdx * PROJECTS_PER_SLIDE + PROJECTS_PER_SLIDE
+    );
+    return {
+      left: chunk.slice(0, 2),
+      right: chunk.slice(2, 4),
+    };
+  }
+);
+
 export default function ProjectClient() {
+  const scrollRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleScroll = useCallback(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+
+    const slideEls = container.querySelectorAll("[data-project-slide]");
+    if (!slideEls.length) return;
+
+    const containerLeft = container.getBoundingClientRect().left;
+    let closestIndex = 0;
+    let minDistance = Infinity;
+
+    slideEls.forEach((slide, idx) => {
+      const distance = Math.abs(
+        slide.getBoundingClientRect().left - containerLeft
+      );
+      if (distance < minDistance) {
+        minDistance = distance;
+        closestIndex = idx;
+      }
+    });
+
+    setActiveIndex(closestIndex);
+  }, []);
+
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+
+    container.addEventListener("scroll", handleScroll, { passive: true });
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
+
+  const scrollToSlide = (index) => {
+    const container = scrollRef.current;
+    if (!container) return;
+
+    const slideEls = container.querySelectorAll("[data-project-slide]");
+    const targetSlide = slideEls[index];
+    if (!targetSlide) return;
+
+    container.scrollTo({
+      left: targetSlide.offsetLeft - container.offsetLeft,
+      behavior: "smooth",
+    });
+    setActiveIndex(index);
+  };
+
   return (
     <section className="bg-white text-black py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-10 lg:px-16 relative">
       <div className="max-w-[1500px] 2xl:max-w-[1680px] mx-auto">
@@ -26,47 +93,89 @@ export default function ProjectClient() {
           </h2>
         </div>
 
-        {/* 2. GRID CONTAINING CARDS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 md:gap-10 lg:gap-14 xl:gap-16 items-start">
+        {/* 2. HORIZONTALLY SCROLLABLE 2-COLUMN STAGGERED SLIDES */}
+        <div
+          ref={scrollRef}
+          className="flex overflow-x-auto snap-x snap-mandatory gap-8 md:gap-12 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {slides.map((slide, slideIdx) => (
+            <div
+              key={slideIdx}
+              data-project-slide
+              className="shrink-0 w-full snap-start grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 md:gap-10 lg:gap-14 xl:gap-16 items-start"
+            >
+              {/* LEFT COLUMN */}
+              <div className="flex flex-col gap-10 sm:gap-12 md:gap-12 lg:gap-16">
+                {slide.left.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
 
-          {/* LEFT COLUMN */}
-          <div className="flex flex-col gap-10 sm:gap-12 md:gap-12 lg:gap-16">
-            {projects.slice(0, 2).map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-
-            {/* DESKTOP-ONLY CTA: Rendered inside the left column for md screens and above */}
-            <div className="hidden md:flex mt-4 lg:mt-8 flex-col items-start gap-5 lg:gap-6">
-              <h3 className="text-3xl lg:text-4xl xl:text-5xl font-medium tracking-tight leading-[1.05]">Like what <br /> you see?</h3>
-              <a
-                href="/contact-us"
-                className="inline-flex items-center gap-2 bg-[#D4FF59] text-black font-medium px-7 lg:px-8 py-3 rounded-full text-sm hover:opacity-90 transition-opacity w-max"
-              >
-                Contact us ↗
-              </a>
-            </div>
-          </div>
-
-          {/* RIGHT COLUMN */}
-          <div className="flex flex-col gap-10 sm:gap-12 md:gap-12 lg:gap-16 md:pt-1">
-            {/* DESKTOP-ONLY HEADER: Preserves original right-side desktop heading layout */}
-            <div className="hidden md:block md:pl-4 lg:pl-10 xl:pl-16">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-black" />
-                <span className="text-xs lg:text-sm font-medium tracking-widest">Our Work</span>
+                {/* DESKTOP-ONLY CTA: Preserves original left-column CTA on first slide */}
+                {slideIdx === 0 && (
+                  <div className="hidden md:flex mt-4 lg:mt-8 flex-col items-start gap-5 lg:gap-6">
+                    <h3 className="text-3xl lg:text-4xl xl:text-5xl font-medium tracking-tight leading-[1.05]">
+                      Like what <br /> you see?
+                    </h3>
+                    <a
+                      href="/contact-us"
+                      className="inline-flex items-center gap-2 bg-[#D4FF59] text-black font-medium px-7 lg:px-8 py-3 rounded-full text-sm hover:opacity-90 transition-opacity w-max"
+                    >
+                      Contact us ↗
+                    </a>
+                  </div>
+                )}
               </div>
-              <h2 className="text-4xl lg:text-6xl xl:text-7xl font-medium tracking-tight leading-[0.95] lg:leading-[0.9]">
-                Take a look at<br /> our projects
-              </h2>
-            </div>
 
-            {projects.slice(2, 4).map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
+              {/* RIGHT COLUMN */}
+              <div className="flex flex-col gap-10 sm:gap-12 md:gap-12 lg:gap-16 md:pt-1">
+                {/* DESKTOP-ONLY HEADER: Preserves original right-side desktop heading layout on first slide */}
+                {slideIdx === 0 ? (
+                  <div className="hidden md:block md:pl-4 lg:pl-10 xl:pl-16">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-black" />
+                      <span className="text-xs lg:text-sm font-medium tracking-widest">Our Work</span>
+                    </div>
+                    <h2 className="text-4xl lg:text-6xl xl:text-7xl font-medium tracking-tight leading-[0.95] lg:leading-[0.9]">
+                      Take a look at<br /> our projects
+                    </h2>
+                  </div>
+                ) : (
+                  <div className="hidden md:block md:h-24 lg:h-32" aria-hidden="true" />
+                )}
+
+                {slide.right.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
 
-        {/* 3. MOBILE-ONLY CTA: Rendered directly after all 4 cards on small screens */}
+        {/* POSITION DOT INDICATOR */}
+        <div className="mt-8 sm:mt-10 flex items-center justify-center gap-2.5">
+          {slides.map((_, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={index}
+                type="button"
+                onClick={() => scrollToSlide(index)}
+                aria-label={`Go to project slide ${index + 1}`}
+                aria-current={isActive ? "true" : undefined}
+                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? "w-8 bg-black shadow-[0_0_0_3px_rgba(212,255,89,0.65)]"
+                    : "w-2.5 bg-black/20 hover:bg-black/45"
+                }`}
+              />
+            );
+          })}
+          <span className="ml-2 text-xs font-medium tracking-wider text-gray-500 tabular-nums">
+            {String(activeIndex + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+          </span>
+        </div>
+
+        {/* 3. MOBILE-ONLY CTA: Rendered directly after all cards on small screens */}
         <div className="flex md:hidden mt-12 sm:mt-16 flex-col items-center text-center gap-5 sm:gap-6">
           <h3 className="text-3xl sm:text-4xl font-medium tracking-tight">Like what <br /> you see?</h3>
           <a
@@ -83,17 +192,48 @@ export default function ProjectClient() {
 }
 
 function ProjectCard({ project }) {
+  const isExternal = /^https?:\/\//i.test(project.link || "");
+
   return (
     <div className="group cursor-pointer">
-      <a href={project.link} className="block">
-        <div className="aspect-[4/3] rounded-2xl sm:rounded-3xl lg:rounded-[2rem] overflow-hidden mb-4 sm:mb-5 lg:mb-6 bg-gray-100">
+      <a
+        href={project.link}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
+        className="block"
+      >
+        <div className="relative aspect-[4/3] rounded-2xl sm:rounded-3xl lg:rounded-[2rem] overflow-hidden mb-4 sm:mb-5 lg:mb-6 bg-gray-100 border border-black/5">
           <ProjectMedia
             project={project}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           />
+
+          {/* Subtle Live Preview pill when card has a video */}
+          {project.video && (
+            <span className="absolute top-3 right-3 sm:top-4 sm:right-4 inline-flex items-center gap-1.5 bg-black/60 backdrop-blur-sm text-white text-[10px] font-medium uppercase tracking-wider px-2.5 py-1 rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4FF59] animate-pulse" />
+              Preview
+            </span>
+          )}
+
+          {/* Hover gradient + floating View Project pill */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4 sm:p-6">
+            <span className="text-white/90 text-xs sm:text-sm font-medium translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              {project.category}
+            </span>
+            <span className="inline-flex items-center gap-1.5 bg-[#D4FF59] text-black text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-md translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              View project <ArrowUpRight className="w-4 h-4" />
+            </span>
+          </div>
         </div>
-        <p className="text-xs sm:text-sm text-gray-500 mb-1.5 sm:mb-2 font-medium">{project.category}</p>
-        <h3 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tighter mb-2 sm:mb-3">{project.title}</h3>
+
+        <p className="text-xs sm:text-sm text-gray-500 mb-1.5 sm:mb-2 font-medium inline-flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-black/25 group-hover:bg-[#D4FF59] group-hover:ring-1 group-hover:ring-black/30 transition-colors" />
+          {project.category}
+        </p>
+        <h3 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tighter mb-2 sm:mb-3 group-hover:translate-x-1 transition-transform duration-300">
+          {project.title}
+        </h3>
         <p className="text-gray-600 text-sm md:text-base max-w-sm lg:max-w-md">{project.description}</p>
       </a>
     </div>
