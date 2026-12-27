@@ -89,8 +89,8 @@ const AllServices = () => {
                                 <span className="text-sm uppercase tracking-[0.3em] font-semibold text-black">Services</span>
                             </div>
                             <h1 className="text-5xl md:text-7xl lg:text-[7rem] font-medium tracking-tighter leading-[0.9] text-black max-w-5xl">
-                                We're a digital <br />
-                                marketing agency <br />
+                                We're a Web  <br />
+                                Development agency <br />
                                 with expertise
                             </h1>
                         </div>
