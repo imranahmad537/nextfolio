@@ -6,9 +6,20 @@ import ProjectMedia from "./ProjectMedia";
 
 const projects = [
   { id: 1, category: 'MERN STACK', title: 'ICG Chemical Website', description: 'Robust and scalable web presence.', image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80', link: 'https://www.icgchemicals.com', video: '/icg_chemical.mp4' },
+
   { id: 2, category: 'CORPORATE WEB', title: 'Strings Technologies Platform', description: 'High performance corporate visibility.', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80', link: '#' },
-  { id: 4, category: 'ODOO ERP', title: 'Medical Equipment ERP Solution', description: 'Streamlined healthcare operations.', image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80', link: '#' },
+
+  // { id: 4, category: 'ODOO ERP', title: 'Medical Equipment ERP Solution', description: 'Streamlined healthcare operations.', image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80', link: '#' },
   { id: 6, category: 'AI / ML', title: 'AI Resume Analyzer', description: 'Automated candidate evaluation.', image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80', link: '#' },
+  {
+    id: 4,
+    category: 'WEB APP',
+    title: 'Khalil Electronics – Installment & Recovery System',
+    description: 'Installment sales, dues recovery, stock and payroll in one place.',
+    image: '/projects/khalil-electronics.jpg',
+    video: '/khalil-electronics-promo.mp4',
+    link: 'https://khalil-electronics-app.vercel.app/',
+  },
 ];
 
 const PROJECTS_PER_SLIDE = 4;
@@ -162,11 +173,10 @@ export default function ProjectClient() {
                 onClick={() => scrollToSlide(index)}
                 aria-label={`Go to project slide ${index + 1}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? "w-8 bg-black shadow-[0_0_0_3px_rgba(212,255,89,0.65)]"
-                    : "w-2.5 bg-black/20 hover:bg-black/45"
-                }`}
+                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${isActive
+                  ? "w-8 bg-black shadow-[0_0_0_3px_rgba(212,255,89,0.65)]"
+                  : "w-2.5 bg-black/20 hover:bg-black/45"
+                  }`}
               />
             );
           })}

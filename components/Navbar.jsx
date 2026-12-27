@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Moon, Sun } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Moon, Sun } from "lucide-react";
 
 const LIGHT_NAV_LINKS = [
   { label: "Services", href: "/services", badge: "13" },
@@ -19,6 +19,67 @@ const OVERLAY_LINKS = [
   { label: "Services", href: "/services" },
   { label: "Contact Us", href: "/contact-us" },
 ];
+
+// Courses are standalone HTML files in /public/learn (see rewrites in next.config.ts),
+// so they are linked with plain <a> tags instead of next/link.
+const LEARN_LINKS = [{ label: "Learn C++", href: "/learn/cpp" }];
+
+const LearnDropdown = ({ isDark }) => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-expanded={open}
+        aria-controls="learn-menu"
+        className={`flex items-center gap-1 transition-opacity hover:opacity-100 ${open ? "opacity-100" : "opacity-80"
+          }`}
+      >
+        Learn
+        <ChevronDown
+          className={`w-4 h-4 transition-transform duration-200 ${open ? "rotate-180" : ""
+            }`}
+        />
+      </button>
+
+      {/* pt-4 bridges the gap so the menu stays open while the mouse moves to it */}
+      <div
+        id="learn-menu"
+        className={`absolute top-full left-1/2 -translate-x-1/2 pt-4 ${open ? "block" : "hidden"
+          }`}
+      >
+        <div
+          className={`min-w-[170px] rounded-2xl p-2 border shadow-lg ${isDark
+            ? "bg-[#141414] text-white border-white/10"
+            : "bg-white text-black border-black/[0.06]"
+            }`}
+        >
+          {LEARN_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="block rounded-xl px-4 py-2.5 whitespace-nowrap hover:bg-[#D4FF59] hover:text-black transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -198,6 +259,7 @@ const Navbar = () => {
                       </Link>
                     );
                   })}
+                  <LearnDropdown isDark={isDarkPill} />
                 </div>
 
                 {/* Right: Theme Toggle + Connected Lime CTA Pill + Mobile Menu */}
@@ -366,17 +428,35 @@ const Navbar = () => {
             </div>
 
             {/* Menu Links */}
-            <div className="flex-1 flex flex-col items-center justify-center gap-4">
+            <div className="flex-1 min-h-0 overflow-y-auto flex">
+              <div className="m-auto py-4 flex flex-col items-center gap-4">
               {OVERLAY_LINKS.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="text-5xl sm:text-6xl md:text-8xl font-medium hover:text-[#D4FF59] transition-colors"
+                  className="text-5xl sm:text-6xl md:text-7xl font-medium hover:text-[#D4FF59] transition-colors"
                 >
                   {item.label}
                 </Link>
               ))}
+              <div className="flex flex-col items-center gap-4">
+                <p className="text-5xl sm:text-6xl md:text-7xl font-medium">
+                  Learn
+                </p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  {LEARN_LINKS.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="px-6 py-2 rounded-full border border-white/30 text-lg md:text-xl font-medium hover:bg-[#D4FF59] hover:text-black hover:border-transparent transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+              </div>
             </div>
           </motion.div>
         )}

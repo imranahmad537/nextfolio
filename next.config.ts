@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [
+      // Standalone HTML course, served from public/learn/cpp.html
+      { source: "/learn/cpp", destination: "/learn/cpp.html" },
+    ];
+  },
 };
 
 export default nextConfig;
