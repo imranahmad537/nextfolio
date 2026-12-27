@@ -10,6 +10,7 @@ const DEFAULT_SERVICES = [
   "UI/UX Design",
   "Graphic Design",
   "SEO",
+  "Tuition",
   "Other",
 ];
 
@@ -36,7 +37,7 @@ export default function ContactUs() {
         if (Array.isArray(data) && data.length > 0) {
           const names = data.map((s) => s.name).filter(Boolean);
           if (names.length > 0) {
-            setServiceOptions([...names, "Other"]);
+            setServiceOptions([...new Set([...names, "Tuition", "Other"])]);
           }
         }
       })
