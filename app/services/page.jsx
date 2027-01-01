@@ -28,7 +28,9 @@ const AllServices = () => {
     const supportServices = [
         "Web Hosting",
         "SEO",
-        "Content Writing"
+        "Content Writing",
+        "Digital Marketing",
+        "Content Creation"
     ];
 
     const ServiceCategory = ({ title, description, services }) => (

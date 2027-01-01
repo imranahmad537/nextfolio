@@ -422,6 +422,72 @@ export const servicesData = {
             items: ["Custom Module Development", "Data Migration & Import", "Inventory Management", "Procurement Automation", "Compliance Tracking", "API Integration"]
         }
     },
+    "digital-marketing": {
+        hero: {
+            subtitle: "Digital Marketing",
+            title: "Digital marketing that puts your business in front of the right people",
+            subservices: [
+                { id: 1, icon: "Users", name: "Social Media Marketing", description: "Plan, publish, and manage your social channels so your audience keeps seeing and hearing from you." },
+                { id: 2, icon: "Crosshair", name: "Paid Advertising", description: "Targeted ad campaigns on Google, Facebook, and Instagram, built around your goals and budget." },
+                { id: 3, icon: "Search", name: "Search Engine Optimization", description: "Improve your pages and content so customers can find you when they search." },
+                { id: 4, icon: "MessageSquare", name: "Email Marketing", description: "Newsletters and automated emails that bring visitors back and keep customers engaged." },
+                { id: 5, icon: "Compass", name: "Marketing Strategy", description: "A clear plan covering your audience, your channels, and what to do first." },
+                { id: 6, icon: "BarChart", name: "Analytics & Reporting", description: "Simple reports that show what is working, what is not, and where to improve." }
+            ]
+        },
+        projects: { items: [] },
+        technologies: {
+            title: "Platforms we use to reach your audience.",
+            items: [
+                { name: "Google Ads", slug: "googleads" },
+                { name: "Google Analytics", slug: "googleanalytics" },
+                { name: "Meta", slug: "meta" },
+                { name: "Facebook", slug: "facebook" },
+                { name: "Instagram", slug: "instagram" },
+                { name: "TikTok", slug: "tiktok" },
+                { name: "YouTube", slug: "youtube" },
+                { name: "Mailchimp", slug: "mailchimp" }
+            ]
+        },
+        cms: { tag: "Growth", title: "Marketing that turns attention into customers.", description1: "Good marketing starts with knowing who you want to reach.", description2: "We plan, run, and improve campaigns based on real data." },
+        capabilities: {
+            listTitle: "Our Marketing Capabilities",
+            items: ["Social Media Marketing", "Paid Advertising", "SEO", "Email Marketing", "Marketing Strategy", "Analytics & Reporting"]
+        }
+    },
+    "content-creation": {
+        hero: {
+            subtitle: "Content Creation",
+            title: "Content that tells your story and keeps your audience coming back",
+            subservices: [
+                { id: 1, icon: "Smartphone", name: "Social Media Content", description: "Posts, carousels, and stories designed to match your brand on every platform." },
+                { id: 2, icon: "Monitor", name: "Video & Reels", description: "Short videos, reels, and promos, edited and ready to publish." },
+                { id: 3, icon: "Palette", name: "Graphics & Visuals", description: "Banners, thumbnails, and illustrations that make your message easy to notice." },
+                { id: 4, icon: "PenTool", name: "Copywriting", description: "Clear, persuasive words for your website, ads, and product pages." },
+                { id: 5, icon: "BookOpen", name: "Blogs & Articles", description: "Helpful, well-researched articles that answer the questions your customers ask." },
+                { id: 6, icon: "Layout", name: "Content Planning", description: "A content calendar that keeps your posting regular and on topic." }
+            ]
+        },
+        projects: { items: [] },
+        technologies: {
+            title: "Tools we use to create and publish content.",
+            items: [
+                { name: "Figma", slug: "figma" },
+                { name: "DaVinci Resolve", slug: "davinciresolve" },
+                { name: "OBS Studio", slug: "obsstudio" },
+                { name: "Notion", slug: "notion" },
+                { name: "WordPress", slug: "wordpress" },
+                { name: "YouTube", slug: "youtube" },
+                { name: "Instagram", slug: "instagram" },
+                { name: "TikTok", slug: "tiktok" }
+            ]
+        },
+        cms: { tag: "Content", title: "Words, visuals, and video that work together.", description1: "Every piece of content should have a purpose.", description2: "We plan, create, and polish content that sounds and looks like your brand." },
+        capabilities: {
+            listTitle: "Our Content Capabilities",
+            items: ["Social Media Content", "Video & Reels", "Graphics & Visuals", "Copywriting", "Blogs & Articles", "Content Planning"]
+        }
+    },
 };
 
 // servicesData['odoo'] = servicesData['odoo-erp']; // Commented out along with odoo-erp block

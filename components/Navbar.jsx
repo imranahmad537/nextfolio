@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Moon, Sun } from "lucide-react";
 
 const LIGHT_NAV_LINKS = [
-  { label: "Services", href: "/services", badge: "13" },
+  { label: "Services", href: "/services", badge: "15" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact-us" },

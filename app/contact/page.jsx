@@ -10,6 +10,8 @@ const DEFAULT_SERVICES = [
   "UI/UX Design",
   "Graphic Design",
   "SEO",
+  "Digital Marketing",
+  "Content Creation",
   "Tuition",
   "Other",
 ];
